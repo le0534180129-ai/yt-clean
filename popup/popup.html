@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <title>YT Clean</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="../icons/icon48.png" alt="" width="28" height="28">
+    <h1>YT Clean</h1>
+  </header>
+
+  <section class="card toggle-card">
+    <div>
+      <div class="label">חסימת פרסומות</div>
+      <div class="status" id="status">פעיל</div>
+    </div>
+    <label class="switch">
+      <input type="checkbox" id="enabled" checked>
+      <span class="slider"></span>
+    </label>
+  </section>
+
+  <section class="card counters">
+    <div class="counter">
+      <div class="count" id="pageCount">0</div>
+      <div class="sub" id="pageLabel">נחסמו בעמוד זה</div>
+    </div>
+    <div class="divider"></div>
+    <div class="counter">
+      <div class="count total" id="count">0</div>
+      <div class="sub">נחסמו בסך הכול</div>
+    </div>
+  </section>
+
+  <section class="card page-card" id="pageCard">
+    <div class="page-title" id="pageTitle"></div>
+    <button class="exclude-btn" id="excludeBtn">החרג כתובת זו</button>
+  </section>
+
+  <section class="notice" id="notice" hidden>
+    <span>השינוי ייכנס לתוקף אחרי רענון של העמוד.</span>
+    <button id="reload">רענן עכשיו</button>
+  </section>
+
+  <details class="card excluded-card" id="excludedCard" hidden>
+    <summary>כתובות מוחרגות (<span id="excludedCount">0</span>)</summary>
+    <ul id="excludedList"></ul>
+  </details>
+
+  <footer>שלוש שכבות: חסימה ברשת · הסרת פרסומות מהנתונים · דילוג אוטומטי</footer>
+
+  <script src="../src/pagekey.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

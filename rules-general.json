@@ -1,0 +1,36 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "requestDomains": [
+        "doubleclick.net", "googlesyndication.com", "googleadservices.com", "adservice.google.com",
+        "googletagservices.com", "adnxs.com", "adsrvr.org", "criteo.com", "criteo.net",
+        "taboola.com", "outbrain.com", "amazon-adsystem.com", "pubmatic.com", "rubiconproject.com",
+        "openx.net", "casalemedia.com", "indexww.com", "smartadserver.com", "adform.net",
+        "yieldmo.com", "sharethrough.com", "teads.tv", "moatads.com", "33across.com", "media.net",
+        "contextweb.com", "lijit.com", "sovrn.com", "adroll.com", "zemanta.com", "revcontent.com",
+        "mgid.com", "propellerads.com", "popads.net", "popcash.net", "adsterra.com", "exoclick.com",
+        "juicyads.com", "trafficjunky.net", "bidswitch.net", "inmobi.com", "yieldlab.net",
+        "gumgum.com", "triplelift.com", "3lift.com", "emxdgt.com", "onetag-sys.com",
+        "adsafeprotected.com", "doubleverify.com", "serving-sys.com", "flashtalking.com",
+        "innovid.com", "spotxchange.com", "spotx.tv", "springserve.com", "connatix.com",
+        "primis.tech", "vidazoo.com", "adkernel.com", "adition.com", "smaato.net", "adfox.ru",
+        "an.yandex.ru", "engageya.com", "adzerk.net", "buysellads.com", "infolinks.com",
+        "adblade.com", "content.ad", "zergnet.com", "nativo.com", "kargo.com", "undertone.com",
+        "adpushup.com", "advertising.com", "adtech.de", "yieldlove.com", "seedtag.com",
+        "richaudience.com", "improvedigital.com", "360yield.com", "adhese.com", "teads.com",
+        "outbrainimg.com", "taboolasyndication.com", "trc.taboola.com", "ads.pubmatic.com",
+        "adsymptotic.com", "admixer.net", "adskeeper.com", "adsrvmedia.net", "adtelligent.com",
+        "betweendigital.com", "e-planning.net", "gammaplatform.com", "lkqd.net", "pulsepoint.com",
+        "rhythmone.com", "sonobi.com", "streamrail.net", "unrulymedia.com", "venatusmedia.com",
+        "videoadex.com", "yahoo-ad.com", "zedo.com", "adhigh.net", "scorecardresearch.com",
+        "quantserve.com", "quantcount.com", "adsco.re"
+      ],
+      "domainType": "thirdParty",
+      "excludedInitiatorDomains": ["youtube.com", "youtube-nocookie.com"],
+      "excludedResourceTypes": ["main_frame"]
+    }
+  }
+]

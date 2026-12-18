@@ -1,0 +1,25 @@
+/* Ad boxes on ordinary sites. Excluded sites don't get this file at all (the background
+   worker lists them in excludeMatches). Blocked ads usually leave an empty box behind; this
+   removes it. :is() keeps one unknown selector from cancelling the rest. */
+:is(
+  ins.adsbygoogle,
+  .adsbygoogle,
+  [id^="google_ads_iframe"],
+  [id^="div-gpt-ad"],
+  div[data-google-query-id],
+  iframe[src*="doubleclick.net"],
+  iframe[src*="googlesyndication.com"],
+  iframe[src*="amazon-adsystem.com"],
+  iframe[id^="google_ads_"],
+  amp-ad,
+  amp-embed[type="taboola"],
+  amp-embed[type="outbrain"],
+  [id^="taboola-"],
+  .trc_related_container,
+  .OUTBRAIN,
+  .ob-widget,
+  .mgbox,
+  [id^="ScriptRoot"][id*="mgid"]
+) {
+  display: none !important;
+}

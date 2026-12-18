@@ -1,0 +1,52 @@
+/* Cosmetic layer: hide ad boxes in the feed, search, watch page and player overlay.
+   Off on excluded pages: content.js puts data-ytclean-off on <html> there. :is() also keeps
+   one selector YouTube's Chrome version doesn't know from cancelling the whole rule. */
+
+html:not([data-ytclean-off]) :is(
+/* Home page and feeds */
+#masthead-ad,
+ytd-ad-slot-renderer,
+ytd-in-feed-ad-layout-renderer,
+ytd-rich-item-renderer:has(ytd-ad-slot-renderer),
+ytd-rich-section-renderer:has(ytd-statement-banner-renderer),
+ytd-banner-promo-renderer,
+ytd-statement-banner-renderer,
+ytd-brand-video-singleton-renderer,
+ytd-brand-video-shelf-renderer,
+
+/* Search results */
+ytd-promoted-sparkles-web-renderer,
+ytd-promoted-sparkles-text-search-renderer,
+ytd-promoted-video-renderer,
+ytd-search-pyv-renderer,
+ytd-display-ad-renderer,
+
+/* Watch page sidebar and below the player */
+#player-ads,
+ytd-companion-slot-renderer,
+ytd-action-companion-ad-renderer,
+ytd-player-legacy-desktop-watch-ads-renderer,
+ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-ads"],
+ytd-merch-shelf-renderer,
+
+/* Overlays inside the player */
+.ytp-ad-overlay-container,
+.ytp-ad-overlay-slot,
+.ytp-ad-image-overlay,
+.ytp-featured-product,
+
+/* Shorts */
+ytd-reel-video-renderer:has(ytd-ad-slot-renderer),
+
+/* Mobile site (m.youtube.com) */
+ytm-promoted-sparkles-web-renderer,
+ytm-companion-ad-renderer,
+ytm-promoted-video-renderer,
+ad-slot-renderer,
+
+/* Anti-adblock popup */
+ytd-enforcement-message-view-model,
+tp-yt-paper-dialog:has(ytd-enforcement-message-view-model)
+) {
+  display: none !important;
+}
