@@ -40,6 +40,23 @@ const generalScript = (sites) => ({
   allFrames: true,
 });
 
+// Sites with their own ad boxes, and the stylesheet that hides them.
+const SITE_RULES = [
+  { id: 'ytab-il', domains: ['ynet.co.il', 'calcalist.co.il', 'walla.co.il'], css: 'src/sites-il.css' },
+];
+
+const domainPatterns = (domains) => domains.flatMap((d) => [`*://${d}/*`, `*://*.${d}/*`]);
+
+const siteScripts = (sites) =>
+  SITE_RULES.map((s) => ({
+    id: s.id,
+    matches: domainPatterns(s.domains),
+    excludeMatches: domainPatterns(sites),
+    css: [s.css],
+    runAt: 'document_start',
+    allFrames: false,
+  }));
+
 const excludedSites = (excluded = []) =>
   excluded
     .map((e) => e && e.key)
@@ -58,7 +75,9 @@ async function sync() {
   const registered = await chrome.scripting.getRegisteredContentScripts();
   const ids = registered.map((s) => s.id).filter((id) => id.startsWith('ytab-'));
   if (ids.length) await chrome.scripting.unregisterContentScripts({ ids });
-  if (enabled) await chrome.scripting.registerContentScripts([...ytScripts(), generalScript(sites)]);
+  if (enabled) {
+    await chrome.scripting.registerContentScripts([...ytScripts(), generalScript(sites), ...siteScripts(sites)]);
+  }
 
   await chrome.declarativeNetRequest.updateEnabledRulesets(
     enabled

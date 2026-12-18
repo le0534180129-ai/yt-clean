@@ -1,0 +1,18 @@
+/* Israeli news sites: the ad boxes these sites build themselves, which stay as empty space
+   once the ad inside is blocked. Loaded only on the sites listed in SITE_RULES in
+   background.js, and not on sites the user excluded. Checked against the live sites. */
+
+/* ynet + calcalist (same publishing platform) */
+.layoutItem.extended-banner,
+.Extended_banner,
+.layoutItem.banner,
+.layoutItem.taboola-general,
+.layoutItem.taboola-Div,
+.slotView.advertesing,
+.calcalist_banner,
+#stickyDesktop:has(> .calcalist_banner),
+
+/* walla */
+.outbrain-item-wrapper {
+  display: none !important;
+}
